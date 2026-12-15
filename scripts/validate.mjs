@@ -96,7 +96,7 @@ function readFrontmatter(text, path) {
       }
     } else {
       value = raw.replace(/[ \t]+#.*$/, "").trimEnd();
-      assert(!/^[#&*!>\x7c%@\x60\[\]{},]|^[?:-](?:\s|$)|:(?:\s|$)/.test(value), error);
+      assert(!/^[#&*!>\x7c%@\x60[\]{},]|^[?:-](?:\s|$)|:(?:\s|$)/.test(value), error);
       assert(!/^(?:null|~|true|false|[+-]?(?:\d[\d.e+-]*|\.\d[\d.e+-]*|\.inf|\.nan|0[xo][\da-f]+))$/i.test(value), error);
     }
     assert(typeof value === "string" && value.trim(), error);
