@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1
+
+- Recheck that tickets are open and unassigned before setting an owner.
+- Use visible assignments, current ticket statuses and permission-scoped hours in one-on-one briefings. Flag incomplete time coverage.
+- Use Core’s recorded attention reasons and summarize only the signed-in user’s activity for the requested day.
+- Enable Codex marketplace installation, validate skill metadata on Windows, and include the MIT license in the OpenAI ZIP.
+
 ## 1.1.0
 
 - Renamed the repository to `core-ai-plugin` and kept the plugin name `core-it`.

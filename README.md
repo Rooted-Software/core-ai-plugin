@@ -16,7 +16,7 @@ To check the connection, ask “Which Core workspace am I connected to?” To sw
 | [unassigned-ticket-triage](skills/unassigned-ticket-triage/SKILL.md) | Suggest an owner for each unassigned ticket and explain why. |
 | [one-on-one-prep](skills/one-on-one-prep/SKILL.md) | Help me prepare for a one-on-one with a teammate using their open tickets and SLA risks. |
 
-Triage only assigns a ticket when you explicitly choose the ticket and owner and have write access. A one-on-one briefing can show your own time entries. Core does not share a colleague’s hours through this connection.
+Triage assigns only open, unassigned tickets when you explicitly choose the ticket and owner and have write access. A one-on-one briefing can show your own time entries and any colleague hours or ticket time entries your Core permissions allow.
 
 ## Install
 
@@ -43,13 +43,14 @@ Open **Connectors**, choose **Add custom connector**, name it Core and enter `ht
 
 ### OpenAI Codex
 
-The portable plugin includes both the skills and MCP configuration. For manual setup, copy the three folders inside `skills/` into `~/.agents/skills/` or your project’s `.agents/skills/`. Register Core with the CLI and follow the browser prompt.
+Add Rooted Software’s marketplace and install the plugin.
 
 ```sh
-codex mcp add core --url https://core-it.tools/api/mcp
+codex plugin marketplace add Rooted-Software/core-ai-plugin
+codex plugin add core-it@rooted-software
 ```
 
-If sign-in does not start automatically, run `codex mcp login core`. Start a new session and ask for a daily service summary.
+Open a new session and follow the Core browser sign-in prompt. To connect just the MCP server, run `codex mcp add core --url https://core-it.tools/api/mcp`, then `codex mcp login core` if needed.
 
 ### ChatGPT
 
@@ -63,7 +64,7 @@ Add `https://core-it.tools/api/mcp` as a remote **Streamable HTTP** server. Use 
 
 Run `node scripts/validate.mjs` from the repository root. With Claude Code installed, also run `claude plugin validate . --strict`.
 
-The [portable MCP schema](https://agent-plugins.org/schemas/1.0.0/mcp.schema.json) rejects extra server fields. Root `mcp.json` relies on OAuth discovery. [OpenAI submission](https://developers.openai.com/plugins/deploy/submission) requires explicit OAuth metadata in `extensions.com.openai.auth`. Run `scripts/build-openai-zip.sh` with Node and zip installed. It prints the path to a fresh ZIP containing `plugin.json`, the shared skills, PNG assets and `openai/mcp.json` packaged as `mcp.json`. The script does not upload anything.
+The [portable MCP schema](https://agent-plugins.org/schemas/1.0.0/mcp.schema.json) rejects extra server fields. Root `mcp.json` relies on OAuth discovery. [OpenAI submission](https://developers.openai.com/plugins/deploy/submission) requires explicit OAuth metadata in `extensions.com.openai.auth`. Run `scripts/build-openai-zip.sh` with Node and zip installed. It prints the path to a fresh ZIP containing `plugin.json`, the shared skills, PNG assets, MIT license and `openai/mcp.json` packaged as `mcp.json`. The script does not upload anything.
 
 ## Privacy
 

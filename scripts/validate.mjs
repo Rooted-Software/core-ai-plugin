@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { lstatSync, readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { join } from "node:path/posix";
 import { isDeepStrictEqual } from "node:util";
 
 const json = new Map();
@@ -41,6 +41,7 @@ const marketplace = json.get(".claude-plugin/marketplace.json");
 const server = json.get("server.json");
 assert.match(plugin.version, /^\d+\.\d+\.\d+$/);
 assert(marketplace.name === "rooted-software" && marketplace.plugins.length === 1, "Unexpected marketplace");
+assert.equal(marketplace.plugins[0].source, "./", "Marketplace must install from the package root");
 for (const entry of [plugin, json.get(".claude-plugin/plugin.json"), ...marketplace.plugins]) {
   assert(entry.name === "core-it" && entry.version === plugin.version, "Plugin identity mismatch");
 }
@@ -73,17 +74,47 @@ for (const key of ["authorizationUrl", "tokenUrl", "registrationUrl"]) {
   assert(new URL(auth[key]).protocol === "https:", `${key} must use HTTPS`);
 }
 
-const skills = readdirSync("skills");
+function readFrontmatter(text, path) {
+  const error = `${path}: expected flat YAML string fields in frontmatter`;
+  const header = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(text)?.[1];
+  assert(header, `${path}: missing frontmatter`);
+
+  const fields = new Map();
+  for (const line of header.split(/\r?\n/)) {
+    if (/^\s*(?:#.*)?$/.test(line)) continue;
+    const field = /^([a-z][\w-]*):[ \t]+(.+)$/.exec(line);
+    assert(field && !fields.has(field[1]), error);
+    const raw = field[2].trim();
+    let value;
+    if (raw.startsWith("'") || raw.startsWith('"')) {
+      const quoted = /^(?:'((?:[^']|'')*)'|("(?:[^"\\]|\\.)*"))(?:[ \t]+#.*)?$/.exec(raw);
+      assert(quoted, error);
+      try {
+        value = quoted[2] ? JSON.parse(quoted[2]) : quoted[1].replaceAll("''", "'");
+      } catch {
+        throw new Error(error);
+      }
+    } else {
+      value = raw.replace(/[ \t]+#.*$/, "").trimEnd();
+      assert(!/^[#&*!>\x7c%@\x60\[\]{},]|^[?:-](?:\s|$)|:(?:\s|$)/.test(value), error);
+      assert(!/^(?:null|~|true|false|[+-]?(?:\d[\d.e+-]*|\.\d[\d.e+-]*|\.inf|\.nan|0[xo][\da-f]+))$/i.test(value), error);
+    }
+    assert(typeof value === "string" && value.trim(), error);
+    fields.set(field[1], value);
+  }
+  return fields;
+}
+
+const skills = readdirSync("skills", { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => entry.name);
 for (const required of ["daily-service-summary", "one-on-one-prep", "unassigned-ticket-triage"]) {
   assert(skills.includes(required), `Missing skill: ${required}`);
 }
 for (const folder of skills) {
   const path = join("skills", folder, "SKILL.md");
-  const text = readFileSync(path, "utf8").replaceAll("\r\n", "\n");
-  const header = /^---\n([\s\S]*?)\n---(?:\n|$)/.exec(text)?.[1];
-  assert(header, `${path}: missing frontmatter`);
-  assert(/^name:(.*)$/m.exec(header)?.[1].trim() === folder, `${path}: name must match folder`);
-  const description = /^description:(.*)$/m.exec(header)?.[1].trim();
-  assert(description && !/^(?:#.*|""|''|null|~)$/.test(description), `${path}: missing description`);
+  const metadata = readFrontmatter(readFileSync(path, "utf8"), path);
+  assert.equal(metadata.get("name"), folder, `${path}: name must match folder`);
+  assert(metadata.has("description"), `${path}: missing description`);
 }
 console.log("Validated %d JSON files and %d skills for core-it %s", json.size, skills.length, plugin.version);

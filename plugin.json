@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "core-it",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Work with tickets, companies, projects and time in Core. Summarize your day, triage unassigned tickets and prepare for one-on-ones.",
   "author": {
     "name": "Rooted Software",
