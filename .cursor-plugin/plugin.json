@@ -1,0 +1,13 @@
+{
+  "name": "core-it",
+  "version": "1.0.0",
+  "description": "Work in Core from Cursor. Sign in with your Core account to use tickets, companies, projects, time, and integrations. No API keys.",
+  "author": {
+    "name": "Rooted Software"
+  },
+  "homepage": "https://core-it.tools/mcp",
+  "repository": "https://github.com/Rooted-Software/core-cursor-plugin",
+  "license": "MIT",
+  "keywords": ["core", "msp", "tickets", "psa", "mcp"],
+  "logo": "assets/logo.png"
+}
