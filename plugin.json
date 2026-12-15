@@ -1,0 +1,44 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "core-it",
+  "version": "1.1.0",
+  "description": "Work with tickets, companies, projects and time in Core. Summarize your day, triage unassigned tickets and prepare for one-on-ones.",
+  "author": {
+    "name": "Rooted Software",
+    "url": "https://rooted.software"
+  },
+  "homepage": "https://core-it.tools/docs/guides/mcp-server",
+  "repository": "https://github.com/Rooted-Software/core-ai-plugin",
+  "license": "MIT",
+  "keywords": [
+    "core",
+    "msp",
+    "tickets",
+    "psa",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Core",
+        "shortDescription": "Tickets, projects and time",
+        "longDescription": "Review tickets, companies, projects and time in your Core workspace. Prepare a daily summary or a one-on-one briefing, or ask for suggested ticket owners. Assignments require write access and your explicit choice of ticket and owner.",
+        "developerName": "Rooted Software",
+        "category": "Productivity",
+        "websiteURL": "https://core-it.tools",
+        "supportURL": "https://github.com/Rooted-Software/core-ai-plugin/issues",
+        "privacyPolicyURL": "https://core-it.tools/privacy",
+        "termsOfServiceURL": "https://core-it.tools/terms",
+        "defaultPrompt": [
+          "Summarize today's service desk.",
+          "Suggest owners for unassigned tickets."
+        ],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/icon.png"
+      },
+      "publication": {
+        "release_notes": "Use the same three Core skills across Cursor, Claude Code and Codex."
+      }
+    }
+  }
+}

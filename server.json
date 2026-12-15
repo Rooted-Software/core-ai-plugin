@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.rooted-software/core",
+  "title": "Core",
+  "description": "Work with tickets, companies, projects and time in Core as the signed-in user.",
+  "repository": {
+    "url": "https://github.com/Rooted-Software/core-ai-plugin",
+    "source": "github"
+  },
+  "version": "1.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://core-it.tools/api/mcp"
+    }
+  ]
+}

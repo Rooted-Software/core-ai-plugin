@@ -1,0 +1,25 @@
+{
+  "name": "core-it",
+  "version": "1.1.0",
+  "description": "Work with tickets, companies, projects and time in Core. Summarize your day, triage unassigned tickets and prepare for one-on-ones.",
+  "author": {
+    "name": "Rooted Software",
+    "url": "https://rooted.software"
+  },
+  "homepage": "https://core-it.tools/docs/guides/mcp-server",
+  "repository": "https://github.com/Rooted-Software/core-ai-plugin",
+  "license": "MIT",
+  "keywords": [
+    "core",
+    "msp",
+    "tickets",
+    "psa",
+    "mcp"
+  ],
+  "displayName": "Core",
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://core-it.tools/docs/guides/mcp-server",
+  "supportUrl": "https://github.com/Rooted-Software/core-ai-plugin/issues",
+  "privacyPolicyUrl": "https://core-it.tools/privacy",
+  "termsOfServiceUrl": "https://core-it.tools/terms"
+}
