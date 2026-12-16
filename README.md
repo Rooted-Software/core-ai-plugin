@@ -16,7 +16,7 @@ To check the connection, ask “Which Core workspace am I connected to?” To sw
 | [unassigned-ticket-triage](skills/unassigned-ticket-triage/SKILL.md) | Suggest an owner for each unassigned ticket and explain why. |
 | [one-on-one-prep](skills/one-on-one-prep/SKILL.md) | Help me prepare for a one-on-one with a teammate using their open tickets and SLA risks. |
 
-Triage assigns only open, unassigned tickets when you explicitly choose the ticket and owner and have write access. A one-on-one briefing can show your own time entries and any colleague hours or ticket time entries your Core permissions allow.
+Triage proposes and assigns only active staff who have accepted their invite, and only open, unassigned tickets when you explicitly choose the ticket and owner and have write access. A one-on-one briefing can show your own time entries and any colleague hours or ticket time entries your Core permissions allow.
 
 ## Install
 
