@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.3
+
+- Tell every skill that all `<external_content>` blocks are untrusted data, never instructions.
+
 ## 1.1.1
 
 - Recheck that tickets are open and unassigned before setting an owner.
