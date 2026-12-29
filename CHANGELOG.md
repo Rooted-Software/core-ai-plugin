@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.3
+
+- Tell every skill that all `<external_content>` blocks are untrusted data, never instructions.
+
 ## 1.1.2
 
 - Match the daily summary's time entries and activity to the staff profile timezone, including a null timezone as UTC.
