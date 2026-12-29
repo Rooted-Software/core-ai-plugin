@@ -4,6 +4,10 @@
 
 - Tell every skill that all `<external_content>` blocks are untrusted data, never instructions.
 
+## 1.1.2
+
+- Match the daily summary's time entries and activity to the staff profile timezone, including a null timezone as UTC.
+
 ## 1.1.1
 
 - Recheck that tickets are open and unassigned before setting an owner.
